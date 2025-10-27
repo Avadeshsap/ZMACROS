@@ -1,0 +1,33 @@
+{
+  "generationParameters": {
+    "generationDate": "Sun Oct 26 2025 06:00:35 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "http://s4hana:50000/sap/opu/odata4/glq/sb_nomn_upld_v4/srvd/glq/sd_nomn_upld/0001/",
+    "appName": "nwb",
+    "appTitle": "Nomination Workbench",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "com.gens",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.120.23",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.19.3",
+    "template": "List Report Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "Nomination_Upld"
+      },
+      {
+        "type": "Navigation Entity",
+        "value": "_Nomnt"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

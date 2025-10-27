@@ -1,0 +1,53 @@
+
+
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout"  xmlns:u="sap.ui.unified">
+    <Dialog id="UploadDialog" title="{i18n>Text.UploadDialog}" draggable="true" resizable="true">
+        <VBox id="_IDGenVBox" class="sapUiSmallMargin" alignItems="Center" alignContent="SpaceAround">
+            <u:FileUploader
+                id="fileToUpload"
+                name="myFileUpload"
+                change="handleFileChange"
+                fileType="xlsx"
+                typeMissmatch="handleTypeMismatch"
+                maximumFileSize="100"
+                fileSizeExceed="onFileSizeExceed"
+                sameFilenameAllowed="true"
+                class="sapUiResponsiveMargin"
+                placeholder="{i18n>Text.UploadFile}"
+                style="Emphasized"
+            />
+
+            <!-- <l:VerticalLayout id="VL_1" class="sapUiSmallMarginTop" width="100%">
+                <l:Form id="UploadForm" editable="true" class="sapUiNoContentPadding">
+                    <l:formContainers>
+                        <l:FormContainer>
+                            <l:formElements>
+                                <l:FormElement label="{i18n>Text.Profile}">
+                                    <l:fields>
+                                        <rep:Uploader id="fileUploaderProfile" uploadUrl="/upload" visible="false" required="true" />
+                                        <Input id="idInputProfile" value="{path:'profileName'}" placeholder="{i18n>Text.EnterProfile}" showValueHelp="true" />
+                                    </l:fields>
+                                </l:FormElement>
+
+                                <l:FormElement label="{i18n>Text.SelectModeOperation}">
+                                    <l:fields>
+                                        <RadioButtonGroup id="RBG_1" columns="3" select="onSelectOperation">
+                                            <RadioButton id="RB_1" text="{i18n>Text.Upload}" />
+                                            <RadioButton id="RB_2" text="{i18n>Text.Replace}" />
+                                            <RadioButton id="RB_3" text="{i18n>Text.Append}" />
+                                        </RadioButtonGroup>
+                                    </l:fields>
+                                </l:FormElement>
+                            </l:formElements>
+                        </l:FormContainer>
+                    </l:formContainers>
+                </l:Form>
+            </VerticalLayout> -->
+        </VBox>
+
+        <buttons>
+            <Button id="UploadButton" text="{i18n>Text.Upload}" press="handleUploadDataPress" />
+            <Button id="CloseButton" text="{i18n>Text.Close}" press="handleCloseButtonPress" />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

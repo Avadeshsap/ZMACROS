@@ -1,0 +1,175 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "com.gens.nwb",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.19.3",
+      "toolsId": "cb18a82d-3684-4d5d-b7fc-7a3385721770"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/glq/sb_nomn_upld_v4/srvd/glq/sd_nomn_upld/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.23",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.gens.nwb.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "Nomination_UpldList",
+          "target": "Nomination_UpldList"
+        },
+        {
+          "pattern": "Nomination_Upld({key}):?query:",
+          "name": "Nomination_UpldObjectPage",
+          "target": "Nomination_UpldObjectPage"
+        },
+        {
+          "pattern": "Nomination_Upld({key})/_Nomnt({key2}):?query:",
+          "name": "NominationObjectPage",
+          "target": "NominationObjectPage"
+        }
+      ],
+      "targets": {
+        "Nomination_UpldList": {
+          "type": "Component",
+          "id": "Nomination_UpldList",
+          "name": "sap.fe.core.fpm",
+          "options": {
+            "settings": {
+              "viewName":"com.gens.nwb.view.CustomListPage",
+              "contextPath": "/Nomination_Upld",
+              "variantManagement": "Page",
+              "navigation": {
+                "Nomination_Upld": {
+                  "detail": {
+                    "route": "Nomination_UpldObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "GridTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Nomination_UpldObjectPage": {
+          "type": "Component",
+          "id": "Nomination_UpldObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Nomination_Upld",
+              "navigation": {
+                "_Nomnt": {
+                  "detail": {
+                    "route": "NominationObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "NominationObjectPage": {
+          "type": "Component",
+          "id": "NominationObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Nomination_Upld/_Nomnt"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
