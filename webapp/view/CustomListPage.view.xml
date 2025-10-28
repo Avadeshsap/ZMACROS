@@ -3,6 +3,7 @@
 	xmlns="sap.m"
 	xmlns:mvc="sap.ui.core.mvc"
 	xmlns:macros="sap.fe.macros"
+	xmlns:f="sap.f"
 >
 	<!--
 		The contextPath is set to "/RootEntity" - therefore all tables use a relative metaPath to "/RootEntity"
@@ -10,27 +11,35 @@
 
 	<NavContainer id="wizardNavContainer">
 		<pages>
-			<Page id="mdcTablePageEdit">
+			<Page id="mdcTablePageEdit" showFooter="true">
 				<Panel id="_IDGenPanel1" headerText="{i18n>pageSettings}">
 					<headerToolbar>
 						<OverflowToolbar id="_IDGenOverflowToolbar">
-							<CheckBox id="_IDGenCheckBox" text="{i18n>toggleEditMode}" selected="{ui>/isEditable}" select=".onSelectEdit" />
+							<!-- <CheckBox id="_IDGenCheckBox" text="{i18n>toggleEditMode}" selected="{ui>/isEditable}" select=".onSelectEdit" /> -->
 							<!-- <CheckBox id="_IDGenCheckBox1" text="{i18n>toggleTableBusy}" selected="{ui>/isBusy}" select=".onSelectBusy" /> -->
 							<ToolbarSpacer id="_IDGenToolbarSpacer1" />
+							<Button id="_IDSaveBtn"
+                                text="{i18n>toggleEditMode}"
+                                type="Emphasized"
+                                press=".onSelectEdit"
+								visible="{ui>/isEditVisible}"
+                            />
 							<Button id="_IDUpload"
                                 text="{i18n>UploadData}"
                                 type="Emphasized"
                                 press=".onUploadData"
                             />
-                            <Button id="_IDGenButton"
+                            <!-- <Button id="_IDGenButton"
                                 text="{i18n>saveChanges}"
                                 type="Emphasized"
                                 enabled="{ui>/isEditable}"
+								visible="{ui>/isSaveVisible}"
                                 press=".onSaveChanges"
-                            />
+                            /> -->
 						</OverflowToolbar>
 					</headerToolbar>
 					<!-- Add FilterBar for filtering and Go button -->
+					<ToolbarSpacer id="_IDGenToolbarSpacer2" />
                     <macros:FilterBar metaPath="/Nomination/@com.sap.vocabularies.UI.v1.SelectionFields" id="FilterBar" />
 					<!-- <Panel id="_IDGenPanel2" headerText="{i18n>tableEditFlow}"> -->
 						<macros:Table
@@ -44,6 +53,24 @@
 						</macros:Table>
 					<!-- </Panel> -->
 				</Panel>
+				<!-- ================== FOOTER TOOLBAR ================== -->
+                <footer>
+                    <OverflowToolbar id="_IDGenOverflowToolbar2" visible="{ui>/isEditable}">
+                        <ToolbarSpacer id="_IDGenToolbarSpacer"/>
+
+                        <!-- CANCEL -->
+                        <Button id="_IDCancelBtn"
+                                text="{i18n>cancel}"
+                                type="Reject"
+                                press=".onCancelEdit"/>   <!-- you will implement this -->
+
+                        <!-- SAVE -->
+                        <Button id="_IDGenButtonFooter"
+                                text="{i18n>saveChanges}"
+                                type="Accept"
+                                press=".onSaveChanges"/>
+                    </OverflowToolbar>
+                </footer>
 			</Page>
 		</pages>
 	</NavContainer>

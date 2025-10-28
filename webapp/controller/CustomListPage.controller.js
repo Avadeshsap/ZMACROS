@@ -10,6 +10,13 @@ sap.ui.define(["sap/fe/core/PageController","sap/ui/model/json/JSONModel",
 		onInit: function () {
 			//make sure to call prototype onInit before adding custom code here
 			PageController.prototype.onInit.apply(this);
+             var oUIModel = this.getView().getModel("ui");
+
+            // Update the isEditVisible property in the UI model
+            oUIModel.setProperty("/isEditVisible", true);
+
+            // Update the isSaveVisible property in the UI model
+            oUIModel.setProperty("/isSaveVisible", false);
 			//custom code added here
 		},
 		onPressed: function (oEvent) {
@@ -18,13 +25,20 @@ sap.ui.define(["sap/fe/core/PageController","sap/ui/model/json/JSONModel",
 		},
 		onSelectEdit: function (oEvent){
 			// Get the checkbox's selected state
-            var bIsEditable = oEvent.getSource().getSelected();
+            // var bIsEditable = oEvent.getSource().getSelected();
 
+            var bIsEditable = true;
             // Get the UI model
             var oUIModel = this.getView().getModel("ui");
 
             // Update the isEditable property in the UI model
             oUIModel.setProperty("/isEditable", bIsEditable);
+
+            // Update the isEditVisible property in the UI model
+            oUIModel.setProperty("/isEditVisible", false);
+
+            // Update the isSaveVisible property in the UI model
+            oUIModel.setProperty("/isSaveVisible", true);
 
             // Get the ExtensionAPI for Fiori Elements
             var oExtensionAPI = this.getExtensionAPI();
@@ -81,6 +95,10 @@ sap.ui.define(["sap/fe/core/PageController","sap/ui/model/json/JSONModel",
                     MessageToast.show("Changes saved successfully");
                     oUIModel.setProperty("/isBusy", false);
                     oUIModel.setProperty("/isEditable", false); // Exit edit mode
+                    // Update the isEditVisible property in the UI model
+                    oUIModel.setProperty("/isEditVisible", true);
+                     // Update the isSaveVisible property in the UI model
+                    oUIModel.setProperty("/isSaveVisible", false);
 
                     // Refresh all tables
                     var oTableEdit = that.byId("LineItemTablePageEdit");
@@ -186,6 +204,21 @@ sap.ui.define(["sap/fe/core/PageController","sap/ui/model/json/JSONModel",
         },
         _getModel: function(sModelName){
             return this.getView().getModel(sModelName);
-        }
+        },
+        onCancelEdit: function () {
+            // MessageBox.confirm(this.getI18nText("confirmDiscard"), {
+            //     actions: [MessageBox.Action.YES, MessageBox.Action.NO],
+            //     onClose: (sAction) => {
+            //         if (sAction === MessageBox.Action.YES) {
+            //             this._exitEditMode();
+            //             // Optional: reload data to discard local changes
+            //             this.byId("LineItemTablePageEdit").getBinding("items").refresh();
+            //         }
+            //     }
+            // });
+            var oUIModel = this.getView().getModel("ui");
+            oUIModel.setProperty("/isEditable", false); // Exit edit mode
+            oUIModel.setProperty("/isEditVisible", true); // Enable Edit Button
+        },
 	});
 });
